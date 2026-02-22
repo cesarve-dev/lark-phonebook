@@ -10,6 +10,7 @@ const Phonebook = () => {
   const [contacts, setContacts] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
+  // const totalPages = Math.ceil(contacts.length / entriesPerPage);
 
   useEffect(() => {
     const fetchContacts = async () => {
@@ -27,6 +28,10 @@ const Phonebook = () => {
 
     fetchContacts();
   }, [currentPage]);
+
+  // const indexOfLastEntry = currentPage * entriesPerPage; //20 -> 40
+  // const indexOfFirstEntry = indexOfLastEntry - entriesPerPage; //0 -> 20
+  // const currentEntries = contacts.slice(indexOfFirstEntry, indexOfLastEntry);
 
   const handleNextPage = () => {
     if (currentPage < totalPages) {
